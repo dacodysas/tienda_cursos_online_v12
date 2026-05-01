@@ -1,0 +1,104 @@
+
+/* ==========================================================================
+   4. BOTÓN DE LIKES (Estilo Platzi / Moderno)
+   ========================================================================== */
+.btn-indice-like {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    
+    background: #0d1117; // Fondo oscuro sólido
+    border: 2px solid #007bff; // Borde azul
+    color: #ffffff;
+    
+    display: flex;
+    align-items: center;
+    padding: 8px 16px 8px 8px;
+    border-radius: 12px; // Rectángulo redondeado
+    
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+
+    .icon-wrapper {
+        background: rgba(172, 164, 164, 0.15); 
+        width: 34px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px; 
+        margin-right: 12px;
+        transition: all 0.3s ease;
+
+        i {
+            font-size: 1rem;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+    }
+
+    // Estado cuando el usuario ya dio like
+    &.active {
+        background: #0d1117;
+        border-color: #007bff;
+        box-shadow: 0 0 25px rgba(0, 123, 255, 0.5);
+
+        .icon-wrapper {
+            background: #0d1117; 
+            i {
+                color: #007bff; // Corazón azul al estar activo
+                transform: scale(1.1);
+            }
+        }
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+        background: #161b22;
+        border-color: #3395ff;
+        
+        .icon-wrapper {
+            background: rgba(0, 123, 255, 0.25);
+        }
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+//ICONOS ETIQUETAS
+// Colores suaves para las etiquetas (estilo panel)
+.badge-light-primary { background-color: #E1F0FF !important; color: #0088FF !important; }
+.badge-light-success { background-color: #C9F7F5 !important; color: #1BC5BD !important; }
+.badge-light-info { background-color: #EEE5FF !important; color: #8950FC !important; }
+.badge-light-warning { background-color: #FFF4DE !important; color: #FFA800 !important; }
+.badge-light-danger { background-color: #FFE2E5 !important; color: #F64E60 !important; }
+.badge-light-dark { background-color: #EBEDF3 !important; color: #181C32 !important; }
+
+.badge {
+    border: none !important; // Quita el borde gris que tenías antes
+}
+
+/* Efecto para todas las etiquetas */
+.badge[style*="cursor: pointer"] {
+    transition: all 0.2s ease-in-out; // Suaviza el cambio
+    
+    &:hover {
+        /* Aumenta un poco el brillo y la saturación */
+        filter: brightness(0.95) saturate(1.2);
+        /* Un pequeño desplazamiento hacia arriba para dar sensación de botón */
+        transform: translateY(-1px);
+        /* Sombra sutil para resaltar */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    &:active {
+        transform: translateY(0px);
+        filter: brightness(0.85);
+    }
+}

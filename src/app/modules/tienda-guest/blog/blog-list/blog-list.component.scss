@@ -1,0 +1,66 @@
+
+
+/* --- ESTILOS REDES SOCIALES --- */
+
+.udemy-social-container {
+    padding-top: 20px;
+    border-top: 1px solid #d1d7dc; /* Línea divisoria muy tenue */
+}
+
+.social-icons-group {
+    display: flex;
+    justify-content: start; /* Alineados a la izquierda */
+    gap: 16px; /* Espacio uniforme entre iconos */
+}
+
+.social-link {
+    color: #2d2f31 !important; /* Iconos negros por defecto */
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.social-link:hover {
+    color: #6a6f73 !important; /* Gris oscuro al hover */
+}
+
+/* Ajustes para los iconos de FontAwesome */
+.social-link i {
+    font-size: 1.125rem !important; /* ~18px */
+}
+
+.text-hover-primary:hover { color: #007bff !important; }
+.text-hover-info:hover { color: #17a2b8 !important; }
+.text-hover-danger:hover { color: #dc3545 !important; }
+
+
+//ICONOS ETIQUETAS
+// Colores suaves para las etiquetas (estilo panel)
+.badge-light-primary { background-color: #E1F0FF !important; color: #0088FF !important; }
+.badge-light-success { background-color: #C9F7F5 !important; color: #1BC5BD !important; }
+.badge-light-info { background-color: #EEE5FF !important; color: #8950FC !important; }
+.badge-light-warning { background-color: #FFF4DE !important; color: #FFA800 !important; }
+.badge-light-danger { background-color: #FFE2E5 !important; color: #F64E60 !important; }
+.badge-light-dark { background-color: #EBEDF3 !important; color: #181C32 !important; }
+
+.badge {
+    border: none !important; // Quita el borde gris que tenías antes
+}
+
+/* Efecto para todas las etiquetas */
+.badge[style*="cursor: pointer"] {
+    transition: all 0.2s ease-in-out; // Suaviza el cambio
+    
+    &:hover {
+        /* Aumenta un poco el brillo y la saturación */
+        filter: brightness(0.95) saturate(1.2);
+        /* Un pequeño desplazamiento hacia arriba para dar sensación de botón */
+        transform: translateY(-1px);
+        /* Sombra sutil para resaltar */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    &:active {
+        transform: translateY(0px);
+        filter: brightness(0.85);
+    }
+}

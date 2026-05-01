@@ -1,0 +1,165 @@
+<div class="blog-detail-section py-5 bg-white" *ngIf="article">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+        <nav aria-label="breadcrumb" class="mb-4">
+          <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none text-muted">Inicio</a></li>
+            <li class="breadcrumb-item"><a routerLink="/blog" class="text-decoration-none text-muted">Blog</a></li>
+            <li class="breadcrumb-item active text-dark fw-bold">{{ article.title }}</li>
+          </ol>
+        </nav>
+        
+    </div>
+    <div class="row g-5 align-items-start"> 
+      
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="col-lg-8">
+        
+
+        <header class="mb-5">
+          <h1 class="display-5 fw-bolder text-dark mb-4 lh-sm">{{ article.title }}</h1>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <img [src]="article.author?.avatar || 'assets/media/avatars/blank.png'" class="rounded-circle border" style="width: 48px; height: 48px; object-fit: cover;">
+            <div class="author-info">
+              <p class="mb-0 fw-bold text-dark">{{ article.author?.full_name || 'Admin Sistema' }}</p>
+              <small class="text-muted">{{ article.published_at }} • <i class="fas fa-clock ms-1"></i> {{ article.read_time }} min lectura</small>
+            </div>
+          </div>
+
+          <div class="position-relative overflow-hidden rounded-4 shadow-sm">
+            <button class="btn-indice-like" [class.active]="article.is_liked" (click)="toggleLike()">
+              <span class="icon-wrapper"><i class="fas fa-heart"></i></span>
+              <span class="count">{{ article.likes_count || 0 }}</span>
+            </button>
+            <img [src]="article.urls?.hero || article.imagen" class="img-fluid w-100" style="max-height: 500px; object-fit: cover; display: block;">
+          </div>
+        </header>
+
+        <article class="article-content" [innerHTML]="article.body"></article>
+
+        <!-- Etiquetas y Comentarios se mantienen aquí abajo -->
+        <div class="tags-container pt-4 border-top mb-5" *ngIf="article.tags?.length">
+          <div class="d-flex flex-wrap gap-2">
+            <span *ngFor="let tag of article.tags" class="badge bg-light text-muted border px-3 py-2 rounded-pill">#{{ tag.name }}</span>
+          </div>
+        </div>
+
+        <div class="comments-section pt-5 border-top mt-5">
+          <h3 class="fw-bold text-dark mb-4">Comentarios ({{ article.comments?.length || 0 }})</h3>
+          <div class="card border-0 bg-light p-4 rounded-4 mb-5">
+            <textarea class="form-control border-0 mb-3 p-3 shadow-none" rows="3" placeholder="Escribe tu comentario..." style="border-radius: 12px; resize: none;"></textarea>
+                
+                    
+                
+            <div class="text-end border-0">
+              <button class="btn btn-primary fw-bold px-5">Publicar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA (STICKY) -->
+      <div class="col-lg-4 sticky-top" style="top: 1px !important; z-index: 10;">
+        
+        <aside class="rbt-sidebar-wrapper">
+            <div class="p-4" *ngIf="article">
+                <div class="d-flex flex-column gap-4">
+                    <!-- Título -->
+                    <div class="section-title text-start mb--20">
+                        <h6 class="mb-0 fw-bold text-dark text-uppercase" style="font-size: 13px; letter-spacing: 1px; display: inline-block;">
+                            Etiquetas
+                        </h6>
+                        
+                    </div>
+
+                    <!-- Contenedor de Tags -->
+                    <div *ngIf="article.tags?.length" class="d-flex flex-wrap gap-2">
+                        <span *ngFor="let tag of article.tags" 
+                            [ngClass]="getBadgeDetails(tag)"
+                            class="badge fw-bolder px-3 py-2 fs-7 text-uppercase"
+                            style="border-radius: 6px; cursor: pointer;">
+                            #{{ tag.name }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="rbt-separator-mid bg-primary-opacity mt--10 w-100" style="height: 2px"></div>      
+             
+            <div class="rbt-shadow-box border-gradient mb--30 p-0" *ngIf="article.courses?.length">
+                <div class="rbt-widget-details p-0"> 
+                    <!-- Contenido -->
+                    <!-- El p-4 aquí ahora será el único padding, igualando al del Newsletter -->
+                    <div class="p-4">
+                        <div class="d-flex flex-column gap-4">
+                            <div class="section-title text-start mb--20">
+                                <h6 class="mb-0 fw-bold text-dark text-uppercase" style="font-size: 13px; letter-spacing: 1px; display: inline-block;">
+                                    Cursos recomendados
+                                </h6>                                
+                            </div>
+                            <div *ngFor="let course of article.courses" class="d-flex gap-3 align-items-start">
+                                <div class="thumbnail flex-shrink-0">
+                                    <a [routerLink]="['/cursos/detalle', course.slug]">
+                                        <img [src]="course.imagen" class="rounded-3 border" 
+                                            style="width: 80px; height: 55px; object-fit: cover;" alt="Course">
+                                    </a>
+                                </div>
+                                <div class="content min-w-0">
+                                    <h6 class="title mb-1" style="font-size: 14px; line-height: 1.4;">
+                                        <a [routerLink]="['/cursos/detalle', course.slug]" class="text-dark fw-bold text-decoration-none">
+                                            {{ course.title }}
+                                        </a>
+                                    </h6>
+                                    <span class="rbt-btn-link text-primary fw-bold" style="font-size: 11px;">
+                                        VER CURSO <i class="feather-arrow-right"></i>
+                                        
+                                    </span>
+                                    <div class="rbt-separator-mid bg-primary-opacity mt--10 w-100" style="height: 2px"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="rbt-shadow-box border-gradient bg-color-darker p-0" style="background: #192335 !important;">
+                <div class="rbt-widget-details p-0">                                         
+                    <div class="p-4 text-center">
+                        <div class="icon mb-3">
+                            <i class="feather-mail text-primary" style="font-size: 40px;"></i>
+                        </div>
+                        <h5 class="fw-bold text-white">Únete a la lista</h5>
+                        <p class="small text-white-50 mb-4">Recibe las últimas actualizaciones de "ÍNDICE" directamente.</p>
+                        
+                        <form action="#" class="newsletter-form">
+                            <div class="form-group mb-3 w-100">
+                                <input type="email" 
+                                    class="form-control border-0 bg-white bg-opacity-10 py-3 text-center w-100 text-white" 
+                                    placeholder="tu@correo.com" 
+                                    style="border-radius: 8px; min-height: 50px; width: 100% !important; border: 1px solid rgba(255,255,255,0.1) !important;">
+                            </div>
+                            <button class="rbt-btn btn-md btn-gradient w-100">
+                                <span class="button-text text-uppercase">Suscribirme</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-divider mt-5 pt-4 border-top border-secondary-subtle">
+                <div class="d-flex flex-wrap gap-4 justify-content-start ps-1">
+                    <a href="#" class="text-dark text-hover-primary"><i class="fab fa-facebook-f fs-4"></i></a>
+                    <a href="#" class="text-dark text-hover-info"><i class="fab fa-twitter fs-4"></i></a>
+                    <a href="#" class="text-dark text-hover-danger"><i class="fab fa-instagram fs-4"></i></a>
+                    <a href="#" class="text-dark text-hover-primary"><i class="fab fa-linkedin-in fs-4"></i></a>
+                    <a href="#" class="text-dark text-hover-danger"><i class="fab fa-youtube fs-4"></i></a>
+                </div>
+            </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+  </div>
+</div>

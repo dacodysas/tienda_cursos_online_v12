@@ -1,0 +1,532 @@
+/* .rating-a i{
+    color: black !important;
+    margin-right: 0px;
+} */
+.rating-a{
+    color: black !important;
+    margin-right: 0px;
+}
+
+/* Estilo para los minutos - FUERZA EL COLOR OSCURO */
+.clase-time {
+    background-color: #f3f6f9 !important; /* Gris claro de fondo */
+    color: #3f4254 !important;           /* Gris muy oscuro (casi negro) para el texto */
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+/* Estilo cuando la lección está seleccionada */
+.active-lesson-bg {
+    background-color: #f1faff !important; /* Azul muy clarito de fondo */
+    border-left: 4px solid #0095E8 !important;
+}
+
+/* Asegurar que el texto de la lección activa sea azul */
+.active-lesson-bg .text-dark-75 {
+    color: #0095E8 !important;
+}
+
+/* Efecto hover suave */
+.leccion-link:hover {
+    background-color: #f8f9fa;
+    text-decoration: none;
+}
+
+.transition-all {
+    transition: all 0.2s ease-in-out;
+}
+
+
+
+
+
+.bg-black { background-color: #000 !important; }
+
+/* Estilo para la clase que se está reproduciendo */
+.active-clase {
+    background-color: #f0f4f8 !important;
+    border-left: 4px solid #3e64ff;
+}
+
+/* Ajuste del acordeón para que no sea infinito */
+#courseAccordion::-webkit-scrollbar {
+    width: 6px;
+}
+#courseAccordion::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+/* Eliminar el duplicado visual */
+.video-main-container {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+
+
+.bg-black { background-color: #000 !important; }
+.extra-small { font-size: 11px; }
+.bg-color-extra02 { background-color: #f7f9fa !important; border-left: 4px solid #3e64ff; }
+
+/* Hace que la barra lateral sea fija mientras el video se queda arriba */
+@media (min-width: 992px) {
+    .rbt-course-sidebar-sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+}
+
+/* Estilo de los botones de sección para que no se vean como cajas gigantes */
+.accordion-button::after {
+    width: 1rem;
+    height: 1rem;
+    background-size: 1rem;
+}
+
+/*ajustar pading*/
+/* Forzar que el primer elemento de cada sección no tenga padding extra */
+.course-section-container .lesson-item:first-child {
+    padding-top: 0px !important;
+    margin-top: 0px !important;
+}
+
+/* Ajustar el contenedor general de la sección para que sea consistente */
+.section-content-wrapper {
+    padding: 10px 15px; /* Ajusta estos valores para que coincidan con la sección 1 */
+}
+
+
+/*cambio del hopver del curso */
+/* Efecto hover para cada clase en la lista */
+.rbt-course-main-content li:hover {
+    background-color: #d7f1fd !important; /* El gris claro de Udemy */
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+/* Asegura que el enlace interno no bloquee el hover del li */
+.rbt-course-main-content li:hover a {
+    background-color: transparent !important;
+}
+
+/* Eliminamos cualquier espacio entre elementos de la lista */
+.rbt-course-main-content {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.rbt-course-main-content li {
+    transition: background-color 0.2s ease;
+}
+
+/* El hover ahora aplica al LI y se verá continuo */
+.rbt-course-main-content li:hover {
+    background-color: #f7f9fa !important; 
+}
+
+/* Si la clase está activa (seleccionada), le damos el color fijo */
+.rbt-course-main-content li.active {
+    background-color: #e8f0fe !important; /* Color azul muy claro tipo Udemy */
+}
+
+
+/*menu de abajo*/
+/* Estilo de los enlaces del menú */
+.nav-link-udemy {
+    display: block;
+    padding: 15px 0;
+    font-weight: 700;
+    color: #6a6f73 !important;
+    text-decoration: none;
+    position: relative;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.nav-link-udemy:hover {
+    color: #1c1d1f !important;
+}
+
+/* Indicador inferior (la línea que se mueve) */
+.current .nav-link-udemy {
+    color: #1c1d1f !important;
+}
+
+.current .nav-link-udemy::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #1c1d1f; /* O el color corporativo que prefieras */
+}
+
+/* Quitar sombras innecesarias para un look plano y moderno */
+.course-content {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.description-text {
+    line-height: 1.6;
+    color: #1c1d1f;
+}
+
+/* Ajuste del Sticky */
+.rbt-inner-onepage-navigation.sticky-top {
+    top: 0; /* Ajustar según la altura de tu header principal */
+}
+
+/* Estilo general de la sección en el acordeón */
+.custom-accordion-btn {
+    background-color: #f7f9fa !important;
+    color: #2d2f31 !important;
+    font-weight: 700 !important;
+    padding: 16px !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.section-title {
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.section-subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    color: #6a6f73;
+    margin-top: 4px;
+}
+
+/* Estilo de cada lección individual */
+.lesson-item {
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid #f7f9fa;
+}
+
+.lesson-item:hover {
+    background-color: #e4e8eb;
+}
+
+.active-lesson {
+    background-color: #d1d7dc !important;
+}
+
+.lesson-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: #2d2f31;
+}
+
+.lesson-meta {
+    font-size: 12px;
+    color: #6a6f73;
+}
+
+/* Botón de Recursos */
+.btn-resource {
+    background: transparent;
+    border: 1px solid #6a6f73;
+    color: #2d2f31;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 2px;
+}
+
+.btn-resource:hover {
+    background-color: #f7f9fa;
+}
+
+/* Lista de archivos descargables */
+.resource-list {
+    background-color: #fff;
+    border: 1px solid #d1d7dc;
+    padding: 5px 0;
+}
+
+.resource-link {
+    padding: 8px 15px;
+    font-size: 13px;
+    color: #5624d0; /* Color púrpura típico de links en Udemy */
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.resource-link:hover {
+    background-color: #f7f9fa;
+    text-decoration: underline;
+}
+
+/* Contenedor de Video */
+.video-content-area {
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+.video-container {
+    background-color: #000; /* Fondo negro para el video como Udemy */
+    width: 100%;
+}
+
+/* Barra Lateral Sticky */
+.course-sidebar {
+    border-left: 1px solid #d1d7dc;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    background: #fff;
+}
+
+/* Estilo de los botones del acordeón */
+.custom-sec-btn {
+    background-color: #f7f9fa !important;
+    padding: 15px !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.sec-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2d2f31;
+}
+
+.sec-meta {
+    font-size: 12px;
+    color: #6a6f73;
+}
+
+/* Filas de Lecciones */
+.lesson-row {
+    cursor: pointer;
+    border-bottom: 1px solid #f7f9fa;
+}
+
+.lesson-row:hover { background-color: #e4e8eb; }
+
+.active-lesson { background-color: #d1d7dc; }
+
+.lesson-title {
+    font-size: 14px;
+    color: #2d2f31;
+}
+
+.lesson-duration {
+    font-size: 12px;
+    color: #6a6f73;
+}
+
+/* Botón y links de Recursos */
+.btn-res {
+    background: white;
+    border: 1px solid #2d2f31;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+}
+
+.res-box {
+    border: 1px solid #d1d7dc;
+    background: #fff;
+}
+
+.res-link {
+    display: block;
+    padding: 8px;
+    font-size: 13px;
+    color: #5624d0;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.res-link:hover { background: #f7f9fa; text-decoration: underline; }
+
+/* Tabs personalizadas */
+.custom-tabs .nav-link {
+    color: #6a6f73;
+    font-weight: 700;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+}
+
+.custom-tabs .nav-link.active {
+    background: transparent !important;
+    color: #2d2f31 !important;
+    border-bottom: 2px solid #2d2f31 !important;
+}
+
+
+
+
+
+
+
+
+
+/* 1. ELIMINAR ESPACIOS ENTRE SECCIONES */
+/* Forzamos que el ítem no tenga margen ni padding externo */
+.rbt-accordion-style .accordion-item {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid #d1d7dc !important; /* Línea divisoria fina entre secciones */
+    border-radius: 0 !important; /* Quita redondeado para que peguen perfecto */
+}
+
+/* 2. UNIFICAR EL BOTÓN DE LA SECCIÓN */
+.rbt-accordion-style .accordion-button {
+    background-color: #f7f9fa !important; /* Fondo gris claro unificado */
+    border: none !important;
+    padding: 16px 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* 3. ARREGLAR EL ICONO (+) PARA QUE NO PAREZCA OTRA CAJA */
+/* Eliminamos cualquier borde izquierdo o fondo que lo "aísle" */
+.rbt-accordion-style .accordion-button::after {
+    border: none !important;
+    background-image: none !important; /* Si usa una imagen, la quitamos para usar texto o fuente */
+    content: '+' !important; 
+    position: absolute !important;
+    right: 20px !important;
+    font-size: 20px !important;
+    color: #2d2f31 !important;
+}
+
+/* 4. CONTENIDO DESPLEGABLE (LAS CLASES) */
+/* Aseguramos que la lista de clases salga justo debajo sin huecos */
+.rbt-accordion-style .accordion-collapse {
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+}
+
+.rbt-accordion-style .accordion-body {
+    padding: 0 !important; /* Dejamos que las clases ocupen todo el ancho */
+}
+
+/* 5. ELIMINAR EL ÚLTIMO BORDE PARA UN CIERRE LIMPIO */
+.rbt-accordion-style .accordion-item:last-child {
+    border-bottom: none !important;
+}
+
+
+/* 🔴 PUNTO ROJO: Estilo para la fila bloqueada */
+.clase-bloqueada {
+    background-color: #f9f9f9 !important;
+    cursor: not-allowed !important;
+}
+
+.clase-bloqueada a {
+    filter: grayscale(1); /* Hace que los iconos se vean grises */
+    opacity: 0.7;
+}
+
+.clase-bloqueada:hover {
+    background-color: #f9f9f9 !important; /* Evita el efecto hover en bloqueadas */
+}
+
+
+
+
+/* Quita el espacio que deja el header al desaparecer */
+.rbt-lesson-area {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Ajusta la barra lateral para que use todo el alto de la pantalla */
+.rbt-course-sidebar-sticky {
+    top: 0 !important;
+    height: 100vh !important; /* Ocupa el 100% de la altura visual */
+    background-color: #ffffff;
+}
+
+
+/*para el examen*/
+/* En tu archivo course-lesson.component.css o .scss */
+
+/* 1. Forzamos que el contenido del quiz se comporte como un item responsivo dentro de .ratio */
+.quiz-content-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    /* Si el contenido es más largo que el 16:9, aparece scroll interno */
+    overflow-y: auto; 
+    z-index: 1;
+}
+
+/* 2. Estilo para el marco contenedor: agrega el borde inferior y la sombra */
+.quiz-container-boxed {
+    border: 1px solid #e1e7ec; /* Borde gris suave alrededor */
+    border-bottom: 4px solid #007bff; /* Borde inferior azul grueso y delimitador */
+    border-radius: 0 0 8px 8px; /* Redondeamos solo las esquinas inferiores */
+    /* Sombra suave para dar profundidad y que no se vea plano */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    transition: all 0.3s ease;
+}
+
+/* Opcional: Estilo para la barra de scroll interna */
+.quiz-content-inner::-webkit-scrollbar {
+    width: 8px;
+}
+
+.quiz-content-inner::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.quiz-content-inner::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.quiz-content-inner::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+
+/* Asegura que el contenedor del quiz tenga un padding inferior para el borde */
+.quiz-container-boxed {
+    border: 1px solid #dee2e6;
+    border-bottom: 5px solid #007bff !important; /* Marco delimitador más marcado */
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); /* Sombra para profundidad */
+    z-index: 10;
+}
+
+/* Estilo para que la opción seleccionada brille ligeramente */
+.option-item:hover {
+    border-color: #007bff !important;
+    background-color: #f0f7ff;
+}
+
+
+.bounce {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+  40% {transform: translateY(-10px);}
+  60% {transform: translateY(-5px);}
+}

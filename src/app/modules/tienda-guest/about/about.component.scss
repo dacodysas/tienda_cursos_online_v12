@@ -1,0 +1,60 @@
+.custom-video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Esto reserva el espacio exacto */
+    background-color: #000;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+    .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+    }
+
+    .video-content-inner {
+        position: absolute;
+        text-align: center;
+        width: 100%;
+        
+        .play-view-text {
+            display: block;
+            margin-top: 20px;
+            color: #fff;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+    }
+
+    .video-iframe-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+
+        iframe {
+            width: 100%;
+            height: 100%;
+        }
+    }
+}
+
+/* Efecto hover suave para la imagen antes de dar click */
+.custom-video-container:hover img {
+    transform: scale(1.05);
+}

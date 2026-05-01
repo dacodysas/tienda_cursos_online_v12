@@ -1,0 +1,51 @@
+/* Ajuste del contenedor principal: 
+   Elimina cualquier margen superior que dejaba el espacio del Header 
+*/
+.rbt-lesson-area {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Barra lateral del temario (Acordeón):
+   - top: 0 asegura que empiece desde el borde superior de la pantalla.
+   - height: 100vh hace que ocupe exactamente todo el alto visual.
+   - overflow-y: auto permite hacer scroll solo dentro del temario si hay muchas clases.
+*/
+.rbt-course-sidebar-sticky {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    background-color: #ffffff;
+    border-left: 1px solid #d1d7dc;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+/* Estilo para las clases bloqueadas:
+   - Cambia el fondo a un gris suave.
+   - Cambia el cursor para indicar que no es clicleable.
+*/
+.clase-bloqueada {
+    background-color: #f9f9f9 !important;
+    cursor: not-allowed !important;
+}
+
+/* Efecto visual para el contenido bloqueado:
+   Reduce la opacidad y aplica escala de grises a los iconos.
+*/
+.clase-bloqueada a {
+    filter: grayscale(1);
+    opacity: 0.6;
+    pointer-events: none; /* Refuerzo para evitar clics */
+}
+
+/* Ajuste del contenedor del video:
+   Asegura que el reproductor mantenga su proporción y se vea bien sin el menú superior.
+*/
+.video-container {
+    background: #000;
+    position: relative;
+    padding-top: 56.25%; /* Relación de aspecto 16:9 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}

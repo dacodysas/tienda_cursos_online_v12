@@ -1,0 +1,568 @@
+<a class="close_side_menu" href="javascript:void(0);"></a>
+
+<div class="rbt-header-content-top bg-color-darker p--20" *ngIf="courses_selected">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            
+            <div class="col-md-7">
+                <div class="title-area d-flex align-items-center" style="gap: 15px;">
+                    <div class="logo-area">
+                        <a routerLink="/" style="cursor: pointer; display: inline-block;">
+                            <img src="assets/images/logo/logo.png" 
+                                 alt="Ir al Inicio" 
+                                 style="max-height: 40px; width: auto; filter: brightness(0) invert(1); transition: 0.3s;">
+                        </a>
+                    </div>
+                    <div class="text-content">
+                        <h4 class="text-white mb--0" style="font-size: 20px; line-height: 1.2;">
+                            {{ courses_selected?.title }}
+                        </h4>
+                        <span class="text-muted small" style="display: block; margin-top: 2px;">
+                            {{ clase_selected?.name }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="d-flex align-items-center justify-content-end" style="gap: 20px;">
+                    
+                    <div class="progess-area d-flex align-items-center">
+                        <span class="text-white mr--15" style="white-space: nowrap; font-size: 14px;">
+                            {{ porcentaje_progreso }}% completado
+                        </span>
+                        <div class="progress" style="width: 100px; height: 8px; background: #333; border-radius: 4px;">
+                            <div class="progress-bar bg-primary" 
+                                [style.width.%]="porcentaje_progreso" 
+                                role="progressbar">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="width: 1px; height: 30px; background: #444;"></div>
+
+                    <div class="rbt-user-wrapper dropdown">
+                        <a class="dropdown-toggle" href="javascript:void(0)" id="userDropdown" data-bs-toggle="dropdown" data-bs-offset="0,20" aria-expanded="false">
+                            <img [src]="user?.avatar ? user.avatar : 'assets/images/team/avatar.jpg'" 
+                                alt="Perfil" 
+                                style="height: 40px; width: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #555;">
+                        </a>
+                        
+                        <ul class="dropdown-menu dropdown-menu-end p-0" aria-labelledby="userDropdown" 
+                            style="background: #ffffff; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.3); min-width: 220px; z-index: 1050; margin-top: 20px !important;">
+                            <li class="p-3" style="background: #f8f9fa;">
+                                <span class="d-block fw-bold text-dark" style="font-size: 14px;">{{ user?.name || 'Estudiante' }}</span>
+                                <span class="small text-muted" style="font-size: 12px;">{{ user?.email }}</span>
+                            </li>
+                            <li>
+                                <a class="dropdown-item p-3 d-flex align-items-center" routerLink="/perfil-cliente" style="font-size: 14px; border-top: 1px solid #eee;">
+                                    <i class="feather-user me-2"></i> Ver Perfil
+                                </a>
+                            </li>
+                            </ul>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="rbt-lesson-area bg-color-white">
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            
+            <div class="col-xl-9 col-lg-8">
+                <div class="video-player-wrapper" [ngClass]="{'bg-black': !quiz_active, 'bg-white': quiz_active}">
+    
+                    <div class="ratio ratio-16x9" *ngIf="clase_selected && !quiz_active" style="position: relative; background: black;">
+    
+                        <div *ngIf="cargandoSiguiente" class="reload-overlay d-flex flex-column align-items-center justify-content-center" 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: black; z-index: 10; color: white;">
+                            <div class="spinner-border text-primary mb-2" role="status"></div>
+                            <p class="m-0">Cargando lección...</p>
+                        </div>
+
+                        <iframe *ngIf="!cargandoSiguiente"
+                            id="vimeo-player"
+                            [src]="urlVideo(clase_selected)"
+                            [title]="clase_selected?.name"
+                            allow="autoplay; fullscreen"
+                            allowfullscreen
+                            frameborder="0">
+                        </iframe>
+                    </div>
+
+                    <div class="ratio ratio-16x9" *ngIf="clase_selected && quiz_active">
+                        <div class="quiz-content-inner bg-white p-4 p-md-5 w-100 shadow-sm quiz-container-boxed" 
+                            style="color: #333; font-family: 'Open Sans', sans-serif; overflow-y: auto;">
+                            
+                            <div class="quiz-header mb-4 border-bottom pb-3">
+                                <div class="mb-3">
+                                    <h2 class="text-uppercase fw-bold m-0" style="font-size: 3.0rem; letter-spacing: 3px; color: #1c1d1f; line-height: 1.2;">
+                                        {{ clase_selected.name | uppercase }}
+                                    </h2>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="text-end">                                          
+                                        <div *ngIf="quiz_concluido" class="badge bg-success p-2">
+                                            <i class="fa fa-check-circle"></i> APROBADO
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="quiz-completed-view text-center py-5" *ngIf="quiz_concluido">
+                                <div class="mb-4">
+                                    <i class="fa fa-trophy text-warning" style="font-size: 5rem;"></i>
+                                </div>
+                                
+                                <h2 class="fw-bold" style="color: #1c1d1f;">¡Lección Superada!</h2>
+                                
+                                <div class="my-4 p-3 border-top border-bottom">
+                                    <span class="text-muted d-block small text-uppercase fw-bold">Calificación obtenida</span>
+                                    <h1 class="display-3 fw-bold text-primary mb-0">{{ clase_selected?.last_score || 0 }}%</h1>
+                                </div>
+
+                                <p class="lead text-muted mb-4">
+                                    Has aprobado satisfactoriamente este examen. <br>
+                                    El contenido ha sido bloqueado para nuevos intentos.
+                                </p>
+
+                                <div class="d-inline-block p-3 border rounded bg-light mb-4">
+                                    <span class="text-muted small d-block text-uppercase">Estado del examen</span>
+                                    <strong class="text-success h4">COMPLETADO</strong>
+                                </div>
+
+                                <div class="mt-2">
+                                    <button class="btn btn-primary btn-lg px-5" (click)="refreshSelectedClase(clase_selected.id)">
+                                        REVISAR CONTENIDO
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="quiz-completed-view text-center py-5" *ngIf="quiz_intentos_superados">
+                                <div class="mb-4">
+                                    <i class="fa fa-lock text-danger" style="font-size: 5rem; opacity: 0.6;"></i>
+                                </div>
+                                <h2 class="fw-bold" style="color: #1c1d1f;">Examen Bloqueado</h2>
+                                <div class="my-4 p-3 border-top border-bottom">
+                                    <span class="text-muted d-block small text-uppercase fw-bold">Calificación obtenida</span>
+                                    <h1 class="display-3 fw-bold text-primary mb-0">{{ clase_selected?.last_score || 0 }}%</h1>
+                                </div>
+                                <p class="lead text-muted mb-4">
+                                    Has superado el número máximo de intentos permitidos para este examen.<br>
+                                    <strong>Tu progreso ha sido bloqueado.</strong>
+                                </p>
+                                
+                                <div class="d-inline-block p-3 border rounded bg-light mb-4">
+                                    <span class="text-muted small d-block text-uppercase">Estado del examen</span>
+                                    <strong class="text-danger h4">INTENTOS AGOTADOS</strong>
+                                </div>
+
+                                <div class="mt-2">
+                                    <a href="mailto:soporte@tuplataforma.com" class="btn btn-primary btn-lg px-5">
+                                        CONTACTAR ADMINISTRADOR
+                                    </a>
+                                </div>
+                            </div>
+
+                            <ng-container *ngIf="!quiz_concluido && !quiz_intentos_superados">
+                                <div class="quiz-progress mt-4">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="discount-label text-primary small fw-bold me-2">
+                                                Progreso:
+                                            </div>
+                                            <div class="text-muted small">
+                                                Pregunta {{ question_index + 1 }} / {{ clase_selected.quiz_questions?.length }}
+                                            </div>
+                                        </div>
+
+                                        <div class="timer h3 fw-bold text-dark m-0" style="font-family: monospace;">
+                                            {{ displayTime }}
+                                        </div>
+                                    </div>
+                                    <div class="progress" style="height: 10px; background-color: #e9ecef; border-radius: 5px;">
+                                        <div class="progress-bar bg-primary" role="progressbar" 
+                                            [style.width]="(((question_index + 1) / clase_selected.quiz_questions?.length) * 100) + '%'"></div>
+                                    </div>
+                                </div>
+
+                                <div class="quiz-body mt-5 pt-3" *ngIf="question_selected" style="margin-top: 20px !important;">
+                                    <h3 class="mb-5 fw-normal" style="line-height: 1.4; color: #1c1d1f; font-size: 2.3rem;">
+                                        <strong>Pregunta {{ question_index + 1 }}:</strong> {{ question_selected.title }}
+                                    </h3>
+                                    <div *ngIf="question_selected.explanation" 
+                                        class="alert alert-info mb-4 shadow-sm" 
+                                        style="border-left: 6px solid #0dcaf0; background-color: #f0faff;">
+                                        <div class="d-flex">
+                                            <i class="fa fa-lightbulb text-info me-3 mt-1" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <strong class="d-block mb-1 text-info text-uppercase" style="font-size: 0.9rem; letter-spacing: 1px;">
+                                                    Instrucciones / Explicación:
+                                                </strong>
+                                                <p class="m-0" style="font-size: 1.3rem; color: #444; line-height: 1.5;">
+                                                    {{ question_selected.explanation }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>                                    
+
+                                    <div class="p-4 rounded" style="background-color: #f8f9fa;">
+                                        <div class="quiz-options d-flex flex-column gap-3">
+                                            <div class="option-item p-3 border rounded d-flex align-items-center" 
+                                                *ngFor="let opt of question_selected.answers; let i = index"
+                                                (click)="seleccionarOpcion(opt.answer)"
+                                                style="cursor: pointer; transition: all 0.2s; position: relative; min-height: 60px;"
+                                                [ngStyle]="{
+                                                    'border-color': question_selected.selected_answer === opt.answer ? '#007bff' : '#d1d7dc', 
+                                                    'background-color': question_selected.selected_answer === opt.answer ? '#f8faff' : '#ffffff',
+                                                    'border-width': question_selected.selected_answer === opt.answer ? '2px' : '1px'
+                                                }">
+                                                
+                                                <input type="radio" 
+                                                    [name]="'quiz_opt_' + question_selected.id" 
+                                                    [value]="opt.answer" 
+                                                    [(ngModel)]="question_selected.selected_answer"
+                                                    style="all: revert; width: 20px; height: 20px; margin: 0 15px 0 0; cursor: pointer; flex-shrink: 0; position: static; opacity: 1; visibility: visible;">
+                                                
+                                                <span style="font-size: 1.5rem; color: #1c1d1f; line-height: 1.4; user-select: none;">
+                                                    <strong>{{ i == 0 ? 'A' : i == 1 ? 'B' : i == 2 ? 'C' : i == 3 ? 'D' : i == 4 ? 'E' : 'F' }})</strong> 
+                                                    {{ opt.answer }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="quiz-footer mt-5 pt-4 d-flex justify-content-between align-items-center" style="margin-top: 35px !important;">
+                                    <button class="btn btn-outline-secondary btn-lg px-4" (click)="navegarPregunta(-1)" [disabled]="question_index === 0">
+                                        <i class="fa fa-chevron-left me-2"></i> ANTERIOR
+                                    </button>
+                                    
+                                    <button (click)="enviarQuiz()" class="btn btn-primary btn-lg px-5 fw-bold" style="background-color: #007bff; border-color: #007bff;">
+                                        FINALIZAR Y ENVIAR
+                                    </button>
+
+                                    <button class="btn btn-outline-secondary btn-lg px-4" (click)="navegarPregunta(1)" [disabled]="question_index === (clase_selected.quiz_questions?.length - 1)">
+                                        SIGUIENTE <i class="fa fa-chevron-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </ng-container>
+
+                        </div>
+                    </div>
+                </div>             
+
+                <div class="udemy-style-tabs">
+                    <ul class="nav nav-tabs" id="lessonTabs" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-descripcion">Descripción General</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-recursos">Descripcion de la clase</button>
+                        </li>
+                    </ul>                    
+                    <div class="tab-content p-4">
+                        <div class="tab-pane fade show active" id="tab-descripcion">
+                            <div class="rbt-course-details-content pt--40 pb--60">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-10 offset-lg-1">
+                                            <div class="content">
+                                                
+                                                <div class="d-flex align-items-center flex-wrap gap-3 mb--20">
+                                                    <span class="rbt-badge-2">
+                                                        <span class="image"><img src="assets/images/icons/card-icon-1.png" alt="Best Seller Icon"></span> 
+                                                        Bestseller
+                                                    </span>                                                    
+                                                    <div class="rbt-review-wrapper d-flex align-items-center">
+                                                        <span class="fw-bold text-warning me-2" style="font-size: 16px;">{{ courses_selected?.avg_reviews }}</span>
+                                                        <div class="rating">
+                                                            <i class="fa fa-star" [ngClass]="{'rating-a': courses_selected?.avg_reviews < 1}" style="color: #e59819;"></i>
+                                                            <i class="fa fa-star" [ngClass]="{'rating-a': courses_selected?.avg_reviews < 2}" style="color: #e59819;"></i>
+                                                            <i class="fa fa-star" [ngClass]="{'rating-a': courses_selected?.avg_reviews < 3}" style="color: #e59819;"></i>
+                                                            <i class="fa fa-star" [ngClass]="{'rating-a': courses_selected?.avg_reviews < 4}" style="color: #e59819;"></i>
+                                                            <i class="fa fa-star" [ngClass]="{'rating-a': courses_selected?.avg_reviews < 5}" style="color: #e59819;"></i>
+                                                        </div>
+                                                        <a class="rbt-badge-4 ms-2" href="javascript:void(0)">({{ courses_selected?.count_reviews }} calificaciones)</a>
+                                                    </div>
+
+                                                    <span class="text-muted" style="font-size: 14px;">
+                                                        {{ courses_selected?.count_students }} estudiantes
+                                                    </span>
+                                                </div>
+
+                                                <h1 class="title mb--20" style="font-size: 32px; font-weight: 700;">{{ courses_selected?.title }}</h1>
+
+                                                <div class="rbt-author-meta d-flex align-items-center mb--30">
+                                                    <div class="rbt-avater">
+                                                        <a href="javascript:void(0)">
+                                                            <img [src]="courses_selected?.instructor.avatar" 
+                                                                alt="Instructor" 
+                                                                style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover;">
+                                                        </a>
+                                                    </div>
+                                                    <div class="rbt-author-info ms-3">
+                                                        <span style="font-size: 14px;">Creado por <a href="javascript:void(0)" class="fw-bold text-primary">{{ courses_selected?.instructor.full_name }}</a></span>
+                                                        <p class="mb-0 small text-muted">{{ courses_selected?.instructor.profesion }}</p>
+                                                    </div>
+                                                </div>
+
+                                                <ul class="rbt-meta-list d-flex flex-wrap gap-4 p-0 list-unstyled border-top pt--20">
+                                                    <li style="font-size: 14px;"><i class="feather-calendar me-2"></i>Última actualización: {{ courses_selected?.updated_at }}</li>
+                                                    <li style="font-size: 14px;"><i class="feather-globe me-2"></i>{{ courses_selected?.idioma }}</li>
+                                                    <li style="font-size: 14px;"><i class="feather-award me-2"></i>Curso Certificado</li>
+                                                </ul>
+
+                                            </div>
+                                             <!-- Start Intructor Area  -->
+                                            <div class="rbt-instructor rbt-shadow-box intructor-wrapper mt--30" id="intructor">
+                                                <div class="about-author border-0 pb--0 pt--0">
+                                                    <div class="section-title mb--30">
+                                                        <h4 class="rbt-title-style-3">Instructor</h4>
+                                                    </div>
+                                                    <div class="media align-items-center">
+                                                        <div class="thumbnail">
+                                                            <a href="#">
+                                                                <img [src]="courses_selected?.instructor.avatar" alt="Author Images">
+                                                            </a>
+                                                        </div>
+                                                        <div class="media-body">
+                                                            <div class="author-info">
+                                                                <h5 class="title">
+                                                                    <a class="hover-flip-item-wrapper" href="#" onclick="return false;">{{ courses_selected?.instructor.full_name }}</a>
+                                                                </h5>
+                                                                <span class="b3 subtitle">{{ courses_selected?.instructor.profesion }}</span>
+                                                                <ul class="rbt-meta mb--20 mt--10">
+                                                                    <li><i class="fa fa-star color-warning"></i>{{ courses_selected?.instructor.count_reviews }} Reviews <span class="rbt-badge-5 ml--5">{{ courses_selected?.instructor.avg_reviews }} Rating</span></li>
+                                                                    <li><i class="feather-users"></i>{{ courses_selected?.instructor.count_students }} Students</li>
+                                                                    <li><a href="#"><i class="feather-video"></i>{{ courses_selected?.instructor.courses_count }} Courses</a></li>
+                                                                </ul>
+                                                            </div>
+                                                            <div class="content">
+                                                                <p class="description">{{ courses_selected?.instructor.description }}</p>
+                        
+                                                                <ul class="social-icon social-default icon-naked justify-content-start">
+                                                                    <li><a href="https://www.facebook.com/">
+                                                                            <i class="feather-facebook"></i>
+                                                                        </a>
+                                                                    </li>
+                                                                    <li><a href="https://www.twitter.com">
+                                                                            <i class="feather-twitter"></i>
+                                                                        </a>
+                                                                    </li>
+                                                                    <li><a href="https://www.instagram.com/">
+                                                                            <i class="feather-instagram"></i>
+                                                                        </a>
+                                                                    </li>
+                                                                    <li><a href="https://www.linkdin.com/">
+                                                                            <i class="feather-linkedin"></i>
+                                                                        </a>
+                                                                    </li>
+                                                                </ul>
+                        
+                                                            </div>
+                        
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Intructor Area  -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade show active" id="tab-recursos">
+                            <div class="udemy-content-wrapper mx-auto py-5 px-3" style="max-width: 800px;">
+                                
+                                <div class="class-description-section mb-5">
+                                    <h4 class="mb-3 text-dark" style="font-weight: 700; font-size: 24px;">Descripción de la calse</h4>
+                                    
+                                    <div class="description-text text-dark" 
+                                        [innerHTML]="clase_selected?.description"
+                                        style="font-size: 16px; line-height: 1.8; color: #1c1d1f !important;">
+                                        </div>
+                                </div>
+                                <hr class="my-5" style="border-top: 1px solid #d1d7dc;">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>            
+
+            <div class="col-xl-3 col-lg-4 border-start p-0" style="background-color: #f7f9fa; height: calc(100vh - 80px); overflow-y: auto;">
+                <div class="rbt-course-sidebar-sticky">
+                    
+                    <div class="bg-white" style="padding: 15px 15px; border-bottom: 2px solid #2d2f31;">
+                        <h5 class="mb--0" style="font-weight: 700; font-size: 18px; color: #2d2f31;">Contenido del curso</h5>
+                    </div>
+                    
+                    <div class="rbt-accordion-style rbt-accordion-02 accordion" id="accordionExampleb2">
+                        <ng-container *ngFor="let section of courses_selected?.malla; let i=index">
+                            
+                            <div class="accordion-item mb-0 p-0" style="border: none !important; border-bottom: 1px solid #d1d7dc !important; border-radius: 0 !important; background: transparent !important;">
+                                
+                                <h2 class="accordion-header p-0" [attr.id]="'heading' + section.id" style="border: none !important; margin: 0 !important;">
+                                    
+                                    <button class="accordion-button py-3 px-4 d-flex align-items-center justify-content-between" 
+                                            [ngClass]="{'collapsed': selected_section_index !== i}" 
+                                            type="button" 
+                                            data-bs-toggle="collapse" 
+                                            [attr.data-bs-target]="'#collapseTwo'+section.id" 
+                                            (click)="selected_section_index = i"
+                                            style="background-color: #f3f3f3 !important; color: #2d2f31 !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; width: 100%;">
+                                        
+                                        <span class="d-flex flex-column text-start">
+                                            <strong style="font-size: 15px;">Sección {{i+1}}: {{ section?.name }}</strong>
+                                            <small class="text-muted" style="font-size: 12px;">
+                                                {{ section.clases.length }} clases 
+                                                <span class="mx-1">•</span> 
+                                                <span>{{ getTotalesSeccion(section) }}</span>
+                                            </small>
+                                        </span>
+
+                                        <i [ngClass]="selected_section_index === i ? 'feather-minus' : 'feather-plus'" 
+                                        style="font-size: 18px; color: #6b735c;"></i>
+                                    </button>
+                                </h2>
+
+                                <div [attr.id]="'collapseTwo'+section.id" 
+                                    class="accordion-collapse collapse" 
+                                    [ngClass]="{'show': selected_section_index === i}"
+                                    data-bs-parent="#accordionExampleb2"
+                                    style="border: none !important;"> 
+                                    
+                                    <div class="accordion-body p-0" style="border: none !important;">
+                                        <ul class="rbt-course-main-content liststyle m-0 p-0">
+                                            <ng-container *ngFor="let clase of section?.clases; let idxClase = index">
+                                                
+                                                <li [ngClass]="{
+                                                        'active': clase_selected?.id === clase.id,
+                                                        'clase-bloqueada': isClaseBloqueada(clase, section, idxClase) || (clase.type == 2 && !isClaseVista(clase.id))
+                                                    }"
+                                                    style="background-color: #ffffff; margin: 0; border-bottom: 1px solid #f5f5f5; list-style: none; position: relative;">
+                                                    
+                                                    <a href="javascript:void(0)" 
+                                                    (click)="!isClaseBloqueada(clase, section, idxClase) ? openClase(clase) : null" 
+                                                    [style.pointer-events]="isClaseBloqueada(clase, section, idxClase) ? 'none' : 'auto'"
+                                                    class="d-flex justify-content-between align-items-center w-100 py-3 px-4">
+                                                        
+                                                        <div class="course-content-left d-flex align-items-start" style="gap: 12px;">
+                                                            <i [ngClass]="isClaseBloqueada(clase, section, idxClase) ? 'feather-lock' : 
+                                                                        (isClaseVista(clase.id) ? 'feather-check-circle text-success' : 
+                                                                        (clase.type == 2 ? 'feather-file-text' : 'feather-play-circle'))"
+                                                            [style.color]="isClaseBloqueada(clase, section, idxClase) ? '#999' : 
+                                                                            (isClaseVista(clase.id) ? '#28a745' : '#6b735c')"
+                                                            style="font-size: 16px; margin-top: 3px;">
+                                                            </i>
+                                                            
+                                                            <div class="d-flex flex-column text-start">
+                                                                <span class="text" [ngClass]="{'fw-bold text-primary': clase_selected?.id === clase.id}"
+                                                                    [style.opacity]="isClaseBloqueada(clase, section, idxClase) ? '0.6' : '1'"
+                                                                    style="font-size: 14px; line-height: 1.3; color: #2d2f31;">
+                                                                    {{ clase?.name }}
+                                                                </span>
+                                                                
+                                                                <span class="text-muted" style="font-size: 12px;">
+                                                                    <i [ngClass]="clase.type == 2 ? 'feather-file-text' : 'feather-play-circle'" 
+                                                                    style="font-size: 12px;"></i> 
+                                                                    {{ clase.type == 2 ? 'Examen de curso' : clase?.time_clase }}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="course-content-right" *ngIf="clase.files?.length > 0">                                          
+                                                            <button (click)="$event.stopPropagation()" 
+                                                                    class="btn btn-outline-secondary d-flex align-items-center bg-white"
+                                                                    [disabled]="isClaseBloqueada(clase, section, idxClase)"
+                                                                    style="font-size: 12px; padding: 2px 8px; border: 1px solid #278bde; color: #278bde; border-radius: 2px;"
+                                                                    data-bs-toggle="collapse" 
+                                                                    [attr.data-bs-target]="'#resCollapse' + clase.id">
+                                                                <i class="feather-folder mr--5"></i> Recursos                                                 
+                                                            </button>
+                                                        </div>                       
+                                                    </a>
+                                                    
+
+                                                    <div class="collapse" [attr.id]="'resCollapse' + clase.id" style="text-align: right;">
+                                                        <div class="px-3 py-2 my-2 mr-4 bg-white d-inline-block" 
+                                                            style="border: 1px solid #d1d7dc; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); min-width: 150px; max-width: 90%;">
+                                                            <div *ngFor="let file of clase.files; last as isLast" 
+                                                                (click)="downloadForzado(file)"
+                                                                class="d-flex align-items-center py-2" 
+                                                                [style.border-bottom]="isLast ? 'none' : '1px solid #eff2f6'"
+                                                                style="font-size: 13px; cursor: pointer;">
+                                                                <div class="d-flex justify-content-end align-items-center w-100" style="gap: 10px;">
+                                                                    <span class="text-truncate" style="color: #278bde; text-decoration: underline; white-space: nowrap;">
+                                                                        {{ file.name }}
+                                                                    </span>
+                                                                    <i class="feather-download" style="font-size: 14px; color: #278bde;"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            </ng-container>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+    <!-- End Course Action Bottom  -->
+    <div class="rbt-separator-mid">
+        <div class="container">
+            <hr class="rbt-separator m-0">
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    <!-- End Course Action Bottom  -->
+    <div class="rbt-separator-mid">
+        <div class="container">
+            <hr class="rbt-separator m-0">
+        </div>
+    </div>
